@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #2b1d12;
+  --color-night: #1e140c;
+  --color-deep: #140d07;
+  --color-bark: #3a2817;
+  --color-leaf: #ebd9a8;
+  --color-cream: #f1e3bc;
+  --color-paper: #fbf3dc;
+  --color-gold: #d9a441;
+  --color-flame: #f2b23a;
+  --color-rust: #9c3a12;
+  --color-rust-dark: #6e270a;
+  --color-brass: #b8924f;
+  --color-muted: #5a4128;
+  --color-sand: #c9b27a;
+  --color-mist: #d6c59c;
+  --color-herb: #4f6b2c;
+  --color-herb-light: #6e8b3d;
+
+  --font-sans: var(--font-noto-sinhala), system-ui, sans-serif;
+  --font-display: var(--font-abhaya), var(--font-noto-sinhala), serif;
+
+  --ease-calm: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background: var(--color-night);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-night);
+}
+
+/* ---------- Ola-leaf (පුස්කොළ) surfaces ---------- */
+.ola {
+  background-color: var(--color-leaf);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(120, 88, 36, 0.13) 0 1px, transparent 1px 8px),
+    radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(140, 98, 40, 0.28) 100%);
+  box-shadow: inset 0 0 50px rgba(140, 98, 40, 0.4);
+}
+
+.ola-lines {
+  background-image: repeating-linear-gradient(180deg, rgba(120, 88, 36, 0.08) 0 1px, transparent 1px 9px);
+}
+
+/* String holes punched in a leaf */
+.ola-hole {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 9999px;
+  background: var(--color-night);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(184, 146, 79, 0.5);
+}
+
+/* Paper grain overlay, used on dark photo sections */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Ambient animations ---------- */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(18px, -26px) rotate(14deg); }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  25% { transform: scale(0.94, 1.06) skewX(2deg); }
+  50% { transform: scale(1.04, 0.95) skewX(-2deg); }
+  75% { transform: scale(0.97, 1.04) skewX(1deg); }
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes flow {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes drop {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(46px); opacity: 0; }
+}
+@keyframes steam {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translateY(-34px); opacity: 0; }
+}
+@keyframes heat {
+  0%, 100% { transform: translateY(0); opacity: 0.3; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+@keyframes mote {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(var(--dx, 20px), -60vh); opacity: 0; }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(0.62); }
+  45%, 55% { transform: scale(1); }
+}
+@keyframes breathe-in {
+  0%, 40% { opacity: 1; }
+  50%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes breathe-out {
+  0%, 42% { opacity: 0; }
+  52%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ripple {
+  0% { transform: scale(0.6); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.6); }
+  100% { box-shadow: 0 0 0 18px rgba(217, 164, 65, 0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes unfurl {
+  from { clip-path: inset(0 50% 0 50% round var(--r, 220px)); opacity: 0.3; }
+  to { clip-path: inset(0 0 0 0 round var(--r, 220px)); opacity: 1; }
+}
+@keyframes ink {
+  from { clip-path: inset(-30% 100% -30% 0); }
+  to { clip-path: inset(-30% -5% -30% 0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.unfurl { animation: unfurl 1.7s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ink { animation: ink 1.8s 1.2s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.rise1 { animation: rise 1s 1.9s both; }
+.rise2 { animation: rise 1s 2.2s both; }
+.rise3 { animation: rise 1s 2.5s both; }
+
+.drift { animation: drift 9s ease-in-out infinite; }
+.drift.d2 { animation-duration: 12s; animation-delay: -3s; }
+.drift.d3 { animation-duration: 15s; animation-delay: -6s; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.4s ease-in-out infinite; }
+.halo { animation: glow 2.6s ease-in-out infinite; }
+.cord { transform-origin: top center; animation: sway 5s ease-in-out infinite; }
+.marquee { animation: marquee 42s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+.stream { stroke-dasharray: 6 4; animation: flow 1s linear infinite; }
+.drp { transform-box: fill-box; animation: drop 1.6s ease-in infinite; }
+.drp.b { animation-delay: 0.8s; }
+.stm { transform-box: fill-box; animation: steam 3s ease-out infinite; }
+.stm.b { animation-delay: 1s; }
+.stm.c { animation-delay: 2s; }
+.oil { animation: glow 2.4s ease-in-out infinite; }
+.hw { transform-box: fill-box; animation: heat 1.8s ease-in-out infinite; }
+.hw.b { animation-delay: 0.6s; }
+.hw.c { animation-delay: 1.2s; }
+.mote { animation: mote linear infinite; }
+.bob { animation: bob 2.2s ease-in-out infinite; }
+.pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+
+.breathe-orb { animation: breathe 10s ease-in-out infinite; }
+.breathe-in { animation: breathe-in 10s ease-in-out infinite; }
+.breathe-out { animation: breathe-out 10s ease-in-out infinite; }
+.ripple { animation: ripple 5s ease-out infinite; }
+.ripple.r2 { animation-delay: 1.66s; }
+.ripple.r3 { animation-delay: 3.33s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
