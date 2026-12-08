@@ -96,10 +96,6 @@ body {
   0%, 100% { opacity: 0.5; }
   50% { opacity: 0.9; }
 }
-@keyframes sway {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
-}
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -120,11 +116,6 @@ body {
 @keyframes heat {
   0%, 100% { transform: translateY(0); opacity: 0.3; }
   50% { transform: translateY(-6px); opacity: 1; }
-}
-@keyframes mote {
-  0% { transform: translate(0, 0); opacity: 0; }
-  15% { opacity: 0.9; }
-  100% { transform: translate(var(--dx, 20px), -60vh); opacity: 0; }
 }
 @keyframes breathe {
   0%, 100% { transform: scale(0.62); }
@@ -148,35 +139,12 @@ body {
   0% { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.6); }
   100% { box-shadow: 0 0 0 18px rgba(217, 164, 65, 0); }
 }
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
-
-@keyframes unfurl {
-  from { clip-path: inset(0 50% 0 50% round var(--r, 220px)); opacity: 0.3; }
-  to { clip-path: inset(0 0 0 0 round var(--r, 220px)); opacity: 1; }
-}
-@keyframes ink {
-  from { clip-path: inset(-30% 100% -30% 0); }
-  to { clip-path: inset(-30% -5% -30% 0); }
-}
-@keyframes rise {
-  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
-.unfurl { animation: unfurl 1.7s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.ink { animation: ink 1.8s 1.2s cubic-bezier(0.6, 0, 0.2, 1) both; }
-.rise1 { animation: rise 1s 1.9s both; }
-.rise2 { animation: rise 1s 2.2s both; }
-.rise3 { animation: rise 1s 2.5s both; }
 
 .drift { animation: drift 9s ease-in-out infinite; }
 .drift.d2 { animation-duration: 12s; animation-delay: -3s; }
 .drift.d3 { animation-duration: 15s; animation-delay: -6s; }
 .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.4s ease-in-out infinite; }
 .halo { animation: glow 2.6s ease-in-out infinite; }
-.cord { transform-origin: top center; animation: sway 5s ease-in-out infinite; }
 .marquee { animation: marquee 42s linear infinite; }
 .marquee-wrap:hover .marquee { animation-play-state: paused; }
 .stream { stroke-dasharray: 6 4; animation: flow 1s linear infinite; }
@@ -189,8 +157,6 @@ body {
 .hw { transform-box: fill-box; animation: heat 1.8s ease-in-out infinite; }
 .hw.b { animation-delay: 0.6s; }
 .hw.c { animation-delay: 1.2s; }
-.mote { animation: mote linear infinite; }
-.bob { animation: bob 2.2s ease-in-out infinite; }
 .pulse-ring { animation: pulse-ring 2s ease-out infinite; }
 
 .breathe-orb { animation: breathe 10s ease-in-out infinite; }
